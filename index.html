@@ -18,11 +18,7 @@
 
 <body>
   <header class="header-list">
-    <div class="div-list ">
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
-        <i class="fa-solid fa-bars"></i>
-        <span>Menu</span>
-      </button>
+    <nav class="div-list" aria-label="Main navigation">
       <ul class="ul-list" id="site-navigation">
         <li class="active">
           <i class="fa-regular fa-house"></i>
@@ -45,7 +41,7 @@
           <a href="#contact">Contact</a>
         </li>
       </ul>
-    </div>
+    </nav>
   </header>
   <!-- home -->
   <section class="home" id="home">
@@ -53,7 +49,7 @@
       <div class="home-section">
         <div class="info-home">
           <h1>Hi, I'm Siam</h1>
-          <h3>Video Editor &amp; Graphic Designer</h3>
+          <h3>Graphic Designer</h3>
           <div class="info-p">
             <p>I create engaging videos and clean, impactful designs for brands and creators.</p>
             <p>With a background in Computer Science &amp; Engineering, I combine creativity</p>
@@ -84,9 +80,9 @@
       <div class="home-image-wrapper">
         <img src="images/img2.jpg" alt="Hasan Ahmed Siam, video editor and graphic designer" class="home-hero-img">
         
-        <!-- 4 Floating Software & Skill Badges (Black & White SVGs) -->
+        <!-- Floating software icons -->
         <div class="hero-floating-badge badge-premiere" data-tooltip="Premiere Pro" title="Adobe Premiere Pro">
-          <img src="images/tools/premiere-pro-bw.svg" alt="Adobe Premiere Pro logo" class="badge-svg">
+          <img src="images/tools/premiere-pro.svg" alt="Adobe Premiere Pro logo" class="badge-svg">
         </div>
 
         <div class="hero-floating-badge badge-capcut" data-tooltip="CapCut" title="CapCut">
@@ -94,11 +90,11 @@
         </div>
 
         <div class="hero-floating-badge badge-illustrator" data-tooltip="Illustrator" title="Adobe Illustrator">
-          <img src="images/tools/illustrator-bw.svg" alt="Adobe Illustrator logo" class="badge-svg">
+          <img src="images/tools/illustrator.svg" alt="Adobe Illustrator logo" class="badge-svg">
         </div>
 
-        <div class="hero-floating-badge badge-trimming" data-tooltip="Video Trimming" title="Video Trimming & Editing">
-          <img src="images/tools/video-trim-bw.svg" alt="Video Trimming icon" class="badge-svg">
+        <div class="hero-floating-badge badge-photoshop" data-tooltip="Photoshop" title="Adobe Photoshop">
+          <img src="images/tools/photoshop.svg" alt="Adobe Photoshop logo" class="badge-svg">
         </div>
       </div>
     </div>
@@ -144,8 +140,8 @@
             <span>After Effects</span>
           </div>
           <div class="tool-card">
-            <img src="images/tools/davinci-resolve.svg" alt="DaVinci Resolve logo">
-            <span>DaVinci Resolve</span>
+            <img src="images/tools/capcut-bw.svg" alt="CapCut logo">
+            <span>CapCut</span>
           </div>
           <div class="tool-card">
             <img src="images/tools/premiere-pro.svg" alt="Adobe Premiere Pro logo">
@@ -162,327 +158,234 @@
 
         </div>
       </div>
-      <img src="images/img.jpg" alt="Creative workspace of Hasan Ahmed Siam">
+      <img src="images/img.jpg" alt="Hasan Ahmed Siam - Video Editor and Graphic Designer" class="about-hero-img">
     </div>
   </section>
   <section class="project" id="project">
-    <p>SELECTED WORK</p>
-    <h1>Design in Motion</h1>
-    <hr>
-    <div class="info-pro">
-      <p>A selection of visual identities, campaign pieces, and video work created </p>
-      <p>to make ideas clearer, stronger, and impossible to overlook.</p>
-    </div>
-    <div class="project-filters" role="group" aria-label="Filter portfolio work">
-      <button class="filter-button active" type="button" data-filter="all">All Work</button>
-      <button class="filter-button" type="button" data-filter="design">Graphic Design</button>
-      <button class="filter-button" type="button" data-filter="video">Video</button>
-      <button class="filter-button" type="button" data-filter="social">Social Content</button>
+    <div class="work-heading">
+      <div>
+        <span class="work-label">Selected work</span>
+        <h2>Design in <em>Motion</em></h2>
+      </div>
+      <div class="project-filters" role="group" aria-label="Portfolio category">
+        <button type="button" data-work="design" aria-pressed="true">Graphic Design</button>
+        <button type="button" data-work="video" aria-pressed="false">Video Editing</button>
+      </div>
     </div>
     <div class="projects-container">
-
-      <div class="project-card" data-category="design">
-        <img src="images/Cleveroad.jpg" alt="Brand identity design">
-        <h3>Brand Identity System</h3>
-        <p>A confident visual direction with a flexible logo, color system, and campaign assets.</p>
-        <div class="skills">
-          <span>Branding</span>
-          <span>Art Direction</span>
-          <span>Typography</span>
+      <div class="work-group" data-category="design">
+        <h3>Square Designs<span>14</span></h3>
+        <div class="work-row">
+          <button type="button" class="work-item" style="--ratio: 1.00000"><img loading="lazy" src="images/8My.jpg" alt="Square Designs 1"></button>
+          <button type="button" class="work-item" style="--ratio: 1.00080"><img loading="lazy" src="images/9My.jpg" alt="Square Designs 2"></button>
+          <button type="button" class="work-item" style="--ratio: 1.00080"><img loading="lazy" src="images/10My.jpg" alt="Square Designs 3"></button>
+          <button type="button" class="work-item" style="--ratio: 1.00000"><img loading="lazy" src="images/11My.jpg" alt="Square Designs 4"></button>
         </div>
-        <div class="btns">
-          <a href="#contact" class="btn"><i class="fas fa-eye"></i> Request case study</a>
+        <div class="work-row">
+          <button type="button" class="work-item" style="--ratio: 1.00000"><img loading="lazy" src="images/12My.jpg" alt="Square Designs 5"></button>
+          <button type="button" class="work-item" style="--ratio: 1.00000"><img loading="lazy" src="images/1My.jpg" alt="Square Designs 6"></button>
+          <button type="button" class="work-item" style="--ratio: 1.00000"><img loading="lazy" src="images/3My.jpg" alt="Square Designs 7"></button>
         </div>
-      </div>
-
-      <div class="project-card" data-category="social">
-        <img src="images/Capture d'écran 2025-10-22 182207.png" alt="Social media campaign design">
-        <h3>Social Campaign</h3>
-        <p>A visual campaign built to give a product a consistent and memorable social presence.</p>
-        <div class="skills">
-          <span>Social Design</span>
-          <span>Layout</span>
-          <span>Campaigns</span>
+        <div class="work-row">
+          <button type="button" class="work-item" style="--ratio: 1.00000"><img loading="lazy" src="images/4My.jpg" alt="Square Designs 8"></button>
+          <button type="button" class="work-item" style="--ratio: 1.00000"><img loading="lazy" src="images/5My.jpg" alt="Square Designs 9"></button>
+          <button type="button" class="work-item" style="--ratio: 1.00000"><img loading="lazy" src="images/1.jpeg" alt="Square Designs 10"></button>
         </div>
-        <div class="btns">
-          <a href="#contact" class="btn"><i class="fas fa-eye"></i> Request project details</a>
+        <div class="work-row">
+          <button type="button" class="work-item" style="--ratio: 1.00000"><img loading="lazy" src="images/3.jpg" alt="Square Designs 11"></button>
+          <button type="button" class="work-item" style="--ratio: 1.00000"><img loading="lazy" src="images/4.jpg" alt="Square Designs 12"></button>
+          <button type="button" class="work-item" style="--ratio: 1.00000"><img loading="lazy" src="images/6.jpg" alt="Square Designs 13"></button>
+          <button type="button" class="work-item" style="--ratio: 1.00000"><img loading="lazy" src="images/7.jpg" alt="Square Designs 14"></button>
         </div>
       </div>
-
-      <div class="project-card" data-category="social">
-        <img src="images/Weather Forecast Dashboard.jpg" alt="YouTube thumbnail design">
-        <h3>Thumbnail Direction</h3>
-        <p>High-contrast thumbnail concepts designed to stop the scroll and clarify the story instantly.</p>
-        <div class="skills">
-          <span>YouTube</span>
-          <span>Composition</span>
-          <span>Retouching</span>
-        </div>
-        <div class="btns">
-          <a href="#contact" class="btn"><i class="fas fa-eye"></i> Request project details</a>
+      <div class="work-group" data-category="design">
+        <h3>Ator<span>5</span></h3>
+        <div class="work-row">
+          <button type="button" class="work-item" style="--ratio: 0.80029"><img loading="lazy" src="images/Ator1.png" alt="Ator 1"></button>
+          <button type="button" class="work-item" style="--ratio: 0.80029"><img loading="lazy" src="images/Ator2.png" alt="Ator 2"></button>
+          <button type="button" class="work-item" style="--ratio: 0.80029"><img loading="lazy" src="images/Ator3.png" alt="Ator 3"></button>
+          <button type="button" class="work-item" style="--ratio: 0.96244"><img loading="lazy" src="images/Ator4.jpg" alt="Ator 4"></button>
+          <button type="button" class="work-item" style="--ratio: 0.80000"><img loading="lazy" src="images/Ator5.png" alt="Ator 5"></button>
         </div>
       </div>
-
-      <div class="project-card" data-category="design">
-        <img src="images/WordPress dashboard design concept.jpg" alt="Editorial layout design">
-        <h3>Editorial Layout</h3>
-        <p>A clean editorial system balancing imagery, type, and hierarchy across print and digital formats.</p>
-        <div class="skills">
-          <span>Editorial</span>
-          <span>Print Design</span>
-          <span>Art Direction</span>
+      <div class="work-group" data-category="design">
+        <h3>Posters<span>11</span></h3>
+        <div class="work-row">
+          <button type="button" class="work-item" style="--ratio: 0.80035"><img loading="lazy" src="images/7.png" alt="Posters 1"></button>
+          <button type="button" class="work-item" style="--ratio: 0.80029"><img loading="lazy" src="images/Maroon%20Panjabi%20Editorial.png" alt="Posters 2"></button>
+          <button type="button" class="work-item" style="--ratio: 0.80000"><img loading="lazy" src="images/2My.jpg" alt="Posters 3"></button>
+          <button type="button" class="work-item" style="--ratio: 0.80000"><img loading="lazy" src="images/7My.jpg" alt="Posters 4"></button>
         </div>
-        <div class="btns">
-          <a href="#contact" class="btn"><i class="fas fa-eye"></i> Request project details</a>
+        <div class="work-row">
+          <button type="button" class="work-item" style="--ratio: 0.87085"><img loading="lazy" src="images/2.jpg" alt="Posters 5"></button>
+          <button type="button" class="work-item" style="--ratio: 0.86776"><img loading="lazy" src="images/6My.jpg" alt="Posters 6"></button>
+          <button type="button" class="work-item" style="--ratio: 0.80000"><img loading="lazy" src="images/5.jpg" alt="Posters 7"></button>
+          <button type="button" class="work-item" style="--ratio: 0.80000"><img loading="lazy" src="images/Poster4.jpg" alt="Posters 8"></button>
         </div>
-      </div>
-
-      <div class="project-card" data-category="video">
-        <img src="images/Game Dashboard Design.jpg" alt="Motion graphics project">
-        <h3>Motion Graphics Opener</h3>
-        <p>A fast, rhythmic opener combining bold type, transitions, and visual energy for video content.</p>
-        <div class="skills">
-          <span>Motion</span>
-          <span>Editing</span>
-          <span>Sound Design</span>
-        </div>
-        <div class="btns">
-          <a href="#contact" class="btn"><i class="fas fa-eye"></i> Request project details</a>
+        <div class="work-row">
+          <button type="button" class="work-item" style="--ratio: 0.71446"><img loading="lazy" src="images/Poster1.jpg" alt="Posters 9"></button>
+          <button type="button" class="work-item" style="--ratio: 0.39990"><img loading="lazy" src="images/x-Benner.jpg" alt="Posters 10"></button>
+          <button type="button" class="work-item" style="--ratio: 0.74449"><img loading="lazy" src="images/poster3.png" alt="Posters 11"></button>
         </div>
       </div>
-
-      <div class="project-card" data-category="video">
-        <img src="images/Task manager app.jpg" alt="Short form video edit">
-        <h3>Short-Form Video Edit</h3>
-        <p>A punchy edit for social platforms with clean pacing, captions, and purposeful transitions.</p>
-        <div class="skills">
-          <span>Reels</span>
-          <span>Color Grade</span>
-          <span>Captions</span>
+      <div class="work-group" data-category="design">
+        <h3>Wide Designs<span>2</span></h3>
+        <div class="work-row">
+          <button type="button" class="work-item" style="--ratio: 1.50000"><img loading="lazy" src="images/Ator%20Marged.png" alt="Wide Designs 1"></button>
+          <button type="button" class="work-item" style="--ratio: 1.75325"><img loading="lazy" src="images/Poster2.jpg" alt="Wide Designs 2"></button>
         </div>
-        <div class="btns">
-          <a href="#contact" class="btn"><i class="fas fa-eye"></i> Request project details</a>
+      </div>
+      <div class="work-group" data-category="video" hidden>
+        <h3>Motion Graphics</h3>
+        <div class="work-row edits">
+          <figure class="edit" style="--ratio: 1.00000">
+            <iframe class="clip" src="https://www.youtube.com/embed/TD1DPAIbf_Q" title="Motion Graphics / 1" loading="lazy" allowfullscreen></iframe>
+            <figcaption>Motion Graphics / 1</figcaption>
+          </figure>
+          <figure class="edit" style="--ratio: 1.00000">
+            <iframe class="clip" src="https://www.youtube.com/embed/G955wUrlIm4" title="Motion Graphics / 2" loading="lazy" allowfullscreen></iframe>
+            <figcaption>Motion Graphics / 2</figcaption>
+          </figure>
+          <figure class="edit" style="--ratio: 1.00000">
+            <iframe class="clip" src="https://www.youtube.com/embed/j-hefF1aIjQ" title="Motion Graphics / 5" loading="lazy" allowfullscreen></iframe>
+            <figcaption>Motion Graphics / 5</figcaption>
+          </figure>
+        </div>
+        <div class="work-row edits">
+          <figure class="edit" style="--ratio: 1.77778">
+            <iframe class="clip" src="https://www.youtube.com/embed/nivAW-Is3pU" title="Motion Graphics / 4" loading="lazy" allowfullscreen></iframe>
+            <figcaption>Motion Graphics / 4</figcaption>
+          </figure>
+          <figure class="edit" style="--ratio: 1.77778">
+            <iframe class="clip" src="https://www.youtube.com/embed/Bqbe30-v1MU" title="Motion Graphics / 7" loading="lazy" allowfullscreen></iframe>
+            <figcaption>Motion Graphics / 7</figcaption>
+          </figure>
+        </div>
+        <div class="work-row edits">
+          <figure class="edit" style="--ratio: 1.77778">
+            <iframe class="clip" src="https://www.youtube.com/embed/-wRGrU8DJts" title="Motion Graphics / 8" loading="lazy" allowfullscreen></iframe>
+            <figcaption>Motion Graphics / 8</figcaption>
+          </figure>
+          <figure class="edit" style="--ratio: 1.77778">
+            <iframe class="clip" src="https://www.youtube.com/embed/6EsOH3jLVmI" title="Motion Graphics / 9" loading="lazy" allowfullscreen></iframe>
+            <figcaption>Motion Graphics / 9</figcaption>
+          </figure>
+        </div>
+        <div class="work-row edits">
+          <figure class="edit" style="--ratio: 1.77778">
+            <iframe class="clip" src="https://www.youtube.com/embed/QX3uSYF9NOI" title="Motion Graphics / 12" loading="lazy" allowfullscreen></iframe>
+            <figcaption>Motion Graphics / 12</figcaption>
+          </figure>
+          <figure class="edit" style="--ratio: 1.25000">
+            <iframe class="clip" src="https://www.youtube.com/embed/1xqo0DzlLa4" title="Motion Graphics / 11" loading="lazy" allowfullscreen></iframe>
+            <figcaption>Motion Graphics / 11</figcaption>
+          </figure>
+        </div>
+        <div class="work-row edits">
+          <figure class="edit reel" style="--ratio: 0.56250">
+            <iframe class="clip" src="https://www.youtube.com/embed/tKxu0U8DeA4" title="Motion Graphics / 6" loading="lazy" allowfullscreen></iframe>
+            <figcaption>Motion Graphics / 6</figcaption>
+          </figure>
+          <figure class="edit" style="--ratio: 0.80000">
+            <iframe class="clip" src="https://www.youtube.com/embed/98Akhhf_CKM" title="Motion Graphics / 3" loading="lazy" allowfullscreen></iframe>
+            <figcaption>Motion Graphics / 3</figcaption>
+          </figure>
+          <figure class="edit" style="--ratio: 0.80000">
+            <iframe class="clip" src="https://www.youtube.com/embed/ZidbqEDNy_g" title="Motion Graphics / 10" loading="lazy" allowfullscreen></iframe>
+            <figcaption>Motion Graphics / 10</figcaption>
+          </figure>
+          <figure class="edit reel" style="--ratio: 0.56250">
+            <iframe class="clip" src="https://www.youtube.com/embed/6AQaf3hslnY" title="Motion Graphics / 13" loading="lazy" allowfullscreen></iframe>
+            <figcaption>Motion Graphics / 13</figcaption>
+          </figure>
+        </div>
+        <h3>Video</h3>
+        <div class="work-row edits">
+          <figure class="edit reel" style="--ratio: 0.56250">
+            <iframe class="clip" src="https://www.youtube.com/embed/-Ukf1BiaXvE" title="Video / 1" loading="lazy" allowfullscreen></iframe>
+            <figcaption>Video / 1</figcaption>
+          </figure>
+          <figure class="edit reel" style="--ratio: 0.56250">
+            <iframe class="clip" src="https://www.youtube.com/embed/W-NDyjvxwpE" title="Video / 4" loading="lazy" allowfullscreen></iframe>
+            <figcaption>Video / 4</figcaption>
+          </figure>
+          <figure class="edit reel" style="--ratio: 0.56250">
+            <iframe class="clip" src="https://www.youtube.com/embed/K_ynqaV6feU" title="Video / 5" loading="lazy" allowfullscreen></iframe>
+            <figcaption>Video / 5</figcaption>
+          </figure>
+          <figure class="edit reel" style="--ratio: 0.56250">
+            <iframe class="clip" src="https://www.youtube.com/embed/Ivzb-49_Y7I" title="Video / 6" loading="lazy" allowfullscreen></iframe>
+            <figcaption>Video / 6</figcaption>
+          </figure>
+        </div>
+        <div class="work-row edits">
+          <figure class="edit" style="--ratio: 1.77778">
+            <iframe class="clip" src="https://www.youtube.com/embed/RCxIZy-8Bv0" title="Video / 2" loading="lazy" allowfullscreen></iframe>
+            <figcaption>Video / 2</figcaption>
+          </figure>
+          <figure class="edit" style="--ratio: 1.77778">
+            <iframe class="clip" src="https://www.youtube.com/embed/na9q1V9JZyE" title="Video / 3" loading="lazy" allowfullscreen></iframe>
+            <figcaption>Video / 3</figcaption>
+          </figure>
+          <figure class="edit" style="--ratio: 1.77778">
+            <iframe class="clip" src="https://www.youtube.com/embed/uMtdvIwdKCg" title="Video / 7" loading="lazy" allowfullscreen></iframe>
+            <figcaption>Video / 7</figcaption>
+          </figure>
         </div>
       </div>
     </div>
+
+    <dialog class="work-preview" aria-label="Work preview">
+      <button type="button" aria-label="Close preview">&times;</button>
+      <img alt="">
+      <div>
+        <button type="button" aria-label="Previous image">&larr;</button>
+        <span aria-live="polite"></span>
+        <button type="button" aria-label="Next image">&rarr;</button>
+      </div>
+    </dialog>
+
   </section>
   <section class="services" id="services">
-    <div class="services-header">
-      <div class="services-pill">
-        <i class="fa-solid fa-sparkles"></i>
-        <span>SERVICES &amp; EXPERTISE</span>
-      </div>
-      <h2 class="services-title">What I Do</h2>
-      <p class="services-subtitle">High-retention video editing and brand-defining design crafted to turn casual viewers into loyal followers and clients.</p>
-      <div class="services-accent-line"></div>
-    </div>
-
     <div class="services-container">
-
-      <!-- Service 01: Long-Form & YouTube Video Editing -->
-      <div class="service-card" data-service="video-editing">
-        <div class="service-card-top">
-          <div class="service-icon-wrap icon-video">
-            <i class="fa-solid fa-film"></i>
-          </div>
-          <span class="service-number">01</span>
+      <h2>What I Do</h2>
+      <div class="service-card">
+        <div class="service-tabs" role="tablist" aria-label="Services">
+          <button role="tab" id="design-tab" aria-controls="design-panel" aria-selected="true">Graphic Design</button>
+          <button role="tab" id="video-tab" aria-controls="video-panel" aria-selected="false" tabindex="-1">Video Editing</button>
+          <button role="tab" id="meta-tab" aria-controls="meta-panel" aria-selected="false" tabindex="-1">Meta Marketing</button>
         </div>
-        <div class="service-badge-tag">High Retention</div>
-        <h3 class="service-title">Video Editing &amp; Post-Production</h3>
-        <p class="service-desc">Transforming raw footage into dynamic, cinematic stories with seamless pacing, audio mastering, and narrative depth.</p>
-        
-        <div class="service-features">
-          <div class="feature-item">
-            <i class="fa-solid fa-circle-check"></i>
-            <span>YouTube &amp; Documentary Edits</span>
-          </div>
-          <div class="feature-item">
-            <i class="fa-solid fa-circle-check"></i>
-            <span>Cinematic B-Roll &amp; Cutaways</span>
-          </div>
-          <div class="feature-item">
-            <i class="fa-solid fa-circle-check"></i>
-            <span>Color Grading &amp; Correction</span>
-          </div>
-          <div class="feature-item">
-            <i class="fa-solid fa-circle-check"></i>
-            <span>Sound Design &amp; Audio Sync</span>
-          </div>
+        <div role="tabpanel" id="design-panel" aria-labelledby="design-tab">
+          <h3>Graphic Design</h3>
+          <p>I design thumbnails, posters and social posts that make your brand easy to recognize.</p>
+          <ul class="service-details">
+            <li><strong>Thumbnails</strong>Subject cutouts and titles that stay readable on small screens.</li>
+            <li><strong>Social posts</strong>Carousels with consistent colors, fonts and spacing.</li>
+            <li><strong>Promotions</strong>Posters and banners sized for each platform.</li>
+          </ul>
+          <a href="https://wa.me/8801961036607?text=Hi%20Siam%2C%20I%20need%20Graphic%20Design%20for%20my%20brand!" target="_blank" rel="noopener noreferrer">Discuss a design &#8599;</a>
         </div>
-
-        <div class="service-tools">
-          <span class="tool-tag">Premiere Pro</span>
-          <span class="tool-tag">DaVinci Resolve</span>
-          <span class="tool-tag">After Effects</span>
+        <div role="tabpanel" id="video-panel" aria-labelledby="video-tab" hidden>
+          <h3>Video Editing</h3>
+          <p>I turn raw footage into Reels, Shorts and YouTube videos with crisp cuts, captions and sound design.</p>
+          <ul class="service-details">
+            <li><strong>Story &amp; pacing</strong>Tighter cuts and B-roll that keep the story moving.</li>
+            <li><strong>Captions &amp; sound</strong>Timed subtitles, clear dialogue and balanced music.</li>
+            <li><strong>Color &amp; framing</strong>Matched colors and framing for vertical or widescreen video.</li>
+          </ul>
+          <a href="https://wa.me/8801961036607?text=Hi%20Siam%2C%20I'm%20interested%20in%20your%20Video%20Editing%20service!" target="_blank" rel="noopener noreferrer">Discuss a video &#8599;</a>
         </div>
-
-        <a href="https://wa.me/8801961036607?text=Hi%20Siam%2C%20I'm%20interested%20in%20your%20Video%20Editing%20service!" target="_blank" rel="noopener noreferrer" class="service-card-action">
-          <span>Start a Video Project</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </a>
-      </div>
-
-      <!-- Service 02: Short-Form Content & Reels -->
-      <div class="service-card" data-service="short-form">
-        <div class="service-card-top">
-          <div class="service-icon-wrap icon-reels">
-            <i class="fa-solid fa-bolt"></i>
-          </div>
-          <span class="service-number">02</span>
+        <div role="tabpanel" id="meta-panel" aria-labelledby="meta-tab" hidden>
+          <h3>Meta Marketing</h3>
+          <p>I plan Facebook and Instagram campaigns, test ad creatives and track which ads bring in inquiries.</p>
+          <ul class="service-details">
+            <li><strong>Campaign planning</strong>Audience selection and budgets based on your goals.</li>
+            <li><strong>Ad testing</strong>Compare headlines, images and videos across ads.</li>
+            <li><strong>Performance tracking</strong>Review inquiries and cost per result to guide the next campaign.</li>
+          </ul>
+          <a href="https://wa.me/8801961036607?text=Hi%20Siam%2C%20I%20am%20interested%20in%20Meta%20Marketing!" target="_blank" rel="noopener noreferrer">Discuss a campaign &#8599;</a>
         </div>
-        <div class="service-badge-tag">Viral Hooks</div>
-        <h3 class="service-title">Short-Form &amp; Viral Content</h3>
-        <p class="service-desc">Scroll-stopping TikToks, Instagram Reels, and YouTube Shorts engineered with strong visual hooks to maximize audience watch time.</p>
-        
-        <div class="service-features">
-          <div class="feature-item">
-            <i class="fa-solid fa-circle-check"></i>
-            <span>Dynamic Animated Captions</span>
-          </div>
-          <div class="feature-item">
-            <i class="fa-solid fa-circle-check"></i>
-            <span>Fast Pacing &amp; Jump Cuts</span>
-          </div>
-          <div class="feature-item">
-            <i class="fa-solid fa-circle-check"></i>
-            <span>Sound Effects &amp; Pop-up Assets</span>
-          </div>
-          <div class="feature-item">
-            <i class="fa-solid fa-circle-check"></i>
-            <span>Trend-Focused Audio Timing</span>
-          </div>
-        </div>
-
-        <div class="service-tools">
-          <span class="tool-tag">CapCut Pro</span>
-          <span class="tool-tag">Premiere Pro</span>
-          <span class="tool-tag">Motion GFX</span>
-        </div>
-
-        <a href="https://wa.me/8801961036607?text=Hi%20Siam%2C%20I%20want%20to%20edit%20Short-Form%20Reels%20with%20you!" target="_blank" rel="noopener noreferrer" class="service-card-action">
-          <span>Boost Your Short-Form</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </a>
-      </div>
-
-      <!-- Service 03: Graphic Design & Brand Identity -->
-      <div class="service-card" data-service="graphic-design">
-        <div class="service-card-top">
-          <div class="service-icon-wrap icon-graphics">
-            <i class="fa-solid fa-bezier-curve"></i>
-          </div>
-          <span class="service-number">03</span>
-        </div>
-        <div class="service-badge-tag">Visual Identity</div>
-        <h3 class="service-title">Graphic Design &amp; Visuals</h3>
-        <p class="service-desc">Clean, purposeful graphic designs combining strong typography, balanced hierarchy, and aesthetic visual compositions.</p>
-        
-        <div class="service-features">
-          <div class="feature-item">
-            <i class="fa-solid fa-circle-check"></i>
-            <span>Social Media Carousel Posts</span>
-          </div>
-          <div class="feature-item">
-            <i class="fa-solid fa-circle-check"></i>
-            <span>Posters, Banners &amp; Flyers</span>
-          </div>
-          <div class="feature-item">
-            <i class="fa-solid fa-circle-check"></i>
-            <span>Brand Style &amp; Typography</span>
-          </div>
-          <div class="feature-item">
-            <i class="fa-solid fa-circle-check"></i>
-            <span>Digital Marketing Creatives</span>
-          </div>
-        </div>
-
-        <div class="service-tools">
-          <span class="tool-tag">Illustrator</span>
-          <span class="tool-tag">Photoshop</span>
-          <span class="tool-tag">Figma</span>
-        </div>
-
-        <a href="https://wa.me/8801961036607?text=Hi%20Siam%2C%20I%20need%20Graphic%20Design%20for%20my%20brand!" target="_blank" rel="noopener noreferrer" class="service-card-action">
-          <span>Design My Brand</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </a>
-      </div>
-
-      <!-- Service 04: Promotional Design & High-CTR Thumbnails -->
-      <div class="service-card" data-service="thumbnails">
-        <div class="service-card-top">
-          <div class="service-icon-wrap icon-promo">
-            <i class="fa-solid fa-arrow-trend-up"></i>
-          </div>
-          <span class="service-number">04</span>
-        </div>
-        <div class="service-badge-tag">High CTR</div>
-        <h3 class="service-title">Thumbnails &amp; Ad Creatives</h3>
-        <p class="service-desc">High-converting thumbnails and promotional creatives designed with high contrast, subject emphasis, and instant curiosity triggers.</p>
-        
-        <div class="service-features">
-          <div class="feature-item">
-            <i class="fa-solid fa-circle-check"></i>
-            <span>Click-Worthy YouTube Thumbnails</span>
-          </div>
-          <div class="feature-item">
-            <i class="fa-solid fa-circle-check"></i>
-            <span>Facebook &amp; Instagram Ads</span>
-          </div>
-          <div class="feature-item">
-            <i class="fa-solid fa-circle-check"></i>
-            <span>Retouching &amp; Subject Cutouts</span>
-          </div>
-          <div class="feature-item">
-            <i class="fa-solid fa-circle-check"></i>
-            <span>A/B Variations for Maximum CTR</span>
-          </div>
-        </div>
-
-        <div class="service-tools">
-          <span class="tool-tag">Photoshop</span>
-          <span class="tool-tag">Illustrator</span>
-          <span class="tool-tag">Lightroom</span>
-        </div>
-
-        <a href="https://wa.me/8801961036607?text=Hi%20Siam%2C%20I%20need%20High-CTR%20Thumbnails/Ads!" target="_blank" rel="noopener noreferrer" class="service-card-action">
-          <span>Get Click-Worthy Assets</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </a>
-      </div>
-
-    </div>
-
-    <!-- Creative Workflow Process Strip -->
-    <div class="services-process-wrap">
-      <div class="process-header">
-        <span class="process-subtitle">HOW I WORK</span>
-        <h3 class="process-title">My 4-Step Creative Workflow</h3>
-      </div>
-      <div class="process-steps">
-        <div class="process-step">
-          <div class="step-num">01</div>
-          <h4>Brief &amp; Vision</h4>
-          <p>Review raw footage, references, style guide, and project objectives.</p>
-        </div>
-        <div class="process-arrow"><i class="fa-solid fa-chevron-right"></i></div>
-        <div class="process-step">
-          <div class="step-num">02</div>
-          <h4>Rough Cut &amp; Story</h4>
-          <p>Pacing, structuring the hook, sequence flow, and scene selection.</p>
-        </div>
-        <div class="process-arrow"><i class="fa-solid fa-chevron-right"></i></div>
-        <div class="process-step">
-          <div class="step-num">03</div>
-          <h4>Sound &amp; Color Polish</h4>
-          <p>Mastering audio, sound effects, motion graphics, and color grading.</p>
-        </div>
-        <div class="process-arrow"><i class="fa-solid fa-chevron-right"></i></div>
-        <div class="process-step">
-          <div class="step-num">04</div>
-          <h4>Final Delivery</h4>
-          <p>Multi-platform resolution exports ready to publish and captivate.</p>
-        </div>
+        <button class="rotation-toggle" aria-label="Pause rotation">&#10074;&#10074;</button>
       </div>
     </div>
   </section>

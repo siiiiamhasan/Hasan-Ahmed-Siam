@@ -1,13 +1,5 @@
 const navLinks = document.querySelectorAll('.ul-list li a');
 const sections = document.querySelectorAll('section');
-const menuToggle = document.querySelector('.menu-toggle');
-const siteNavigation = document.querySelector('#site-navigation');
-
-menuToggle?.addEventListener('click', () => {
-  const isOpen = siteNavigation.classList.toggle('is-open');
-  menuToggle.setAttribute('aria-expanded', String(isOpen));
-});
-
 function removeActive() {
   navLinks.forEach(link => link.parentElement.classList.remove('active'));
 }
@@ -27,8 +19,6 @@ navLinks.forEach(link => {
 
     removeActive();
     link.parentElement.classList.add('active');
-    siteNavigation?.classList.remove('is-open');
-    menuToggle?.setAttribute('aria-expanded', 'false');
   });
 });
 
@@ -79,31 +69,65 @@ window.addEventListener('scroll', () => {
   handleReveal();
 });
 
-const filterButtons = document.querySelectorAll('.filter-button');
-const projectCards = document.querySelectorAll('.project-card');
+// Unload YouTube players when leaving the video gallery.
+function stopClips() {
+  document.querySelectorAll(".work-group:not([hidden]) iframe.clip").forEach(frame => {
+    frame.replaceWith(frame.cloneNode(false));
+  });
+}
 
-filterButtons.forEach(button => {
-  button.addEventListener('click', () => {
-    const filter = button.dataset.filter;
+const workFilters = document.querySelectorAll('[data-work]');
+const groups = document.querySelectorAll('.work-group');
+const preview = document.querySelector('.work-preview');
+const previewImage = preview.querySelector('img');
+const [closePreview, previousWork, nextWork] = preview.querySelectorAll('button');
+let collection = [];
+let workIndex = 0;
 
-    filterButtons.forEach(filterButton => filterButton.classList.remove('active'));
-    button.classList.add('active');
+workFilters.forEach(button => button.addEventListener('click', () => {
+  if (button.dataset.work !== 'video') stopClips();
+  workFilters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  groups.forEach(group => group.hidden = group.dataset.category !== button.dataset.work);
+}));
 
-    projectCards.forEach(card => {
-      const shouldShow = filter === 'all' || card.dataset.category === filter;
-      card.classList.toggle('is-hidden', !shouldShow);
+function showWork(index) {
+  workIndex = (index + collection.length) % collection.length;
+  const image = collection[workIndex];
+  previewImage.src = image.src;
+  previewImage.alt = image.alt;
+  preview.querySelector('span').textContent = image.alt + ' / ' + collection.length;
+}
+
+groups.forEach(group => {
+  group.querySelectorAll('.work-item').forEach((item, index) => {
+    item.addEventListener('click', () => {
+      collection = group.querySelectorAll('.work-item img');
+      showWork(index);
+      preview.showModal();
     });
   });
 });
 
-const cards = document.querySelectorAll('.project-card, .c1');
+closePreview.onclick = () => preview.close();
+previousWork.onclick = () => showWork(workIndex - 1);
+nextWork.onclick = () => showWork(workIndex + 1);
+preview.addEventListener('click', event => {
+  if (event.target === preview) preview.close();
+});
+preview.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft') previousWork.click();
+  if (event.key === 'ArrowRight') nextWork.click();
+});
+
+
+const cards = document.querySelectorAll('.c1');
 cards.forEach(card => {
   card.addEventListener('mouseenter', () => card.style.transform = 'translateY(-8px) scale(1.05)');
   card.addEventListener('mouseleave', () => card.style.transform = 'translateY(0) scale(1)');
 });
 
 const typingElement = document.querySelector('.info-home h3'); 
-const words = ["Video Editor", "Graphic Designer", "Digital Content Creator", "Creative Freelancer"];
+const words = ["Graphic Designer", "Video Editor", "Meta Marketer"];
 let wordIndex = 0;
 let charIndex = 0;
 let isDeleting = false;
@@ -142,3 +166,50 @@ document.addEventListener('DOMContentLoaded', () => {
     contactForm.reset();
   });
 });
+
+;
+// Service tabs
+(() => {
+  const card = document.querySelector('.service-card');
+  const tabs = [...card.querySelectorAll('[role="tab"]')];
+  const toggle = card.querySelector('.rotation-toggle');
+  let active = 0;
+  let paused = false;
+  let timer;
+
+  function schedule() {
+    clearTimeout(timer);
+    if (!paused) timer = setTimeout(() => select((active + 1) % tabs.length), 8000);
+  }
+
+  function select(index) {
+    active = index;
+    tabs.forEach((tab, i) => {
+      const selected = i === index;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
+    });
+    schedule();
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(i));
+    tab.addEventListener('keydown', event => {
+      const next = { ArrowLeft: (i + tabs.length - 1) % tabs.length,
+        ArrowRight: (i + 1) % tabs.length, Home: 0, End: tabs.length - 1 }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      select(next);
+      tabs[next].focus();
+    });
+  });
+
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    toggle.textContent = paused ? '\u25B6' : '\u275A\u275A';
+    toggle.setAttribute('aria-label', paused ? 'Resume rotation' : 'Pause rotation');
+    schedule();
+  });
+  schedule();
+})();
