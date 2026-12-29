@@ -14,7 +14,7 @@ navLinks.forEach(link => {
 
     window.scrollTo({
       top: targetSection.offsetTop - 80, 
-      behavior: 'smooth'
+      behavior: reduceMotion.matches ? 'instant' : 'smooth'
     });
 
     removeActive();
@@ -22,33 +22,26 @@ navLinks.forEach(link => {
   });
 });
 
-const revealElements = document.querySelectorAll('.about-container, .projects-container, .services-container, .contact-content');
-revealElements.forEach(el => el.classList.add('reveal'));
-
-function handleReveal() {
-  const windowHeight = window.innerHeight;
-  const revealPoint = 100;
-
-  revealElements.forEach(el => {
-    const elementTop = el.getBoundingClientRect().top;
-    if (elementTop < windowHeight - revealPoint) {
-      el.classList.add('active-reveal');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+if (!reduceMotion.matches && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('enter-section');
+      observer.unobserve(entry.target);
     }
   });
+  document.querySelectorAll('.about-container, .work-heading, .service-card, .contact-content, .footer-brand')
+    .forEach(section => observer.observe(section));
 }
 
-// Run immediately on script execution, DOM ready, and window load
-handleReveal();
-window.addEventListener('DOMContentLoaded', handleReveal);
-window.addEventListener('load', handleReveal);
-
-const backToTop = document.createElement('div');
-backToTop.innerHTML = '<i class="fa-solid fa-chevron-up"></i>';
+const backToTop = document.createElement('button');
+backToTop.setAttribute('aria-label', 'Back to top'); backToTop.textContent = '\u2191';
 backToTop.id = "back-to-top";
 document.body.appendChild(backToTop);
 
 backToTop.addEventListener('click', () => {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'instant' : 'smooth' });
 });
 
 backToTop.addEventListener('mouseover', () => backToTop.style.transform = 'scale(1.2)');
@@ -66,7 +59,7 @@ window.addEventListener('scroll', () => {
   });
 
   backToTop.classList.toggle('is-visible', window.scrollY > 500);
-  handleReveal();
+
 });
 
 // Unload YouTube players when leaving the video gallery.
@@ -155,7 +148,7 @@ function type() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  type();
+  if (!reduceMotion.matches) type();
 });
 
 // Service tabs
@@ -164,7 +157,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const tabs = [...card.querySelectorAll('[role="tab"]')];
   const toggle = card.querySelector('.rotation-toggle');
   let active = 0;
-  let paused = false;
+  let paused = reduceMotion.matches;
+  if (paused) {
+    toggle.textContent = '\u25B6';
+    toggle.setAttribute('aria-label', 'Resume rotation');
+  }
   let timer;
 
   function schedule() {
