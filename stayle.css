@@ -24,7 +24,7 @@ html {
 }
 
 body {
-  background-color: var(--palette-lightest);
+  background-color: #fbf4ee;
   color: var(--palette-darkest);
   font-family: sans-serif;
   overflow-x: hidden;
@@ -157,41 +157,6 @@ header {
   flex-wrap: wrap;
 }
 
-.btn-home1 {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background-color: var(--palette-darkest);
-  color: var(--palette-lightest);
-  border: 1.5px solid var(--palette-darkest);
-  border-radius: 30px;
-  padding: 9px 20px;
-  font-family: "Montserrat", sans-serif;
-  font-weight: 600;
-  font-size: 13.5px;
-  cursor: pointer;
-  text-decoration: none;
-  box-shadow: 0 4px 14px rgba(44, 15, 12, 0.2);
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-}
-
-.btn-home1:hover {
-  background-color: var(--palette-dark);
-  border-color: var(--palette-dark);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(44, 15, 12, 0.28);
-  color: var(--palette-lightest);
-}
-
-.btn-home1 i {
-  transition: transform 0.3s ease;
-}
-
-.btn-home1:hover i {
-  transform: translateX(4px);
-}
-
 .btn-home2 {
   display: inline-flex;
   align-items: center;
@@ -277,16 +242,18 @@ hr {
   flex-shrink: 0;
 }
 
-.home-image-wrapper .home-hero-img,
-.home img {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  height: auto;
-  object-fit: cover;
-  object-position: center;
+.banner-portrait {
+  overflow: hidden;
   border-radius: 16px;
-  display: block;
   box-shadow: 0 16px 40px rgba(44, 15, 12, 0.12);
+}
+
+.home-image-wrapper .home-hero-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto 4 / 5;
+  object-fit: contain;
 }
 
 /* Floating Badge Styles */
@@ -298,7 +265,7 @@ hr {
   animation: badgeFloat 3.4s ease-in-out infinite;
 }
 
-.hero-floating-badge .badge-svg {
+.hero-floating-badge .badge-logo {
   display: block;
   width: 100%;
   height: 100%;
@@ -307,7 +274,7 @@ hr {
   transition: transform .25s ease;
 }
 
-.hero-floating-badge:hover .badge-svg { transform: scale(1.1); }
+.hero-floating-badge:hover .badge-logo { transform: scale(1.1); }
 
 /* Tooltip for badges */
 .hero-floating-badge::after {
@@ -395,19 +362,30 @@ hr {
   width: 100%;
 }
 
-.about-container>img,
-.about-hero-img {
+.about-portrait {
   position: relative;
   bottom: 85px;
   width: min(100%, 320px);
-  aspect-ratio: 2 / 3;
-  height: 480px;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 15px;
-  border: 1px solid var(--palette-muted);
   flex-shrink: 0;
+}
+
+/* The rounded backdrop starts at (200, 454) in the 2277 x 2847 PNG. */
+.about-portrait::before {
+  content: "";
+  position: absolute;
+  inset: calc(15.947% - 3px) calc(8.784% - 3px) 0;
+  border: 1px solid var(--palette-muted);
+  border-radius: 6.4% / 5%;
+  box-shadow: 0 7px 13px rgba(65, 39, 22, .13);
+  pointer-events: none;
+}
+
+.about-hero-img {
+  position: relative;
   display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto 2277 / 2847;
 }
 
 .about h2 {
@@ -1105,12 +1083,7 @@ body:has(.work-preview[open]) { overflow: hidden; }
     max-width: min(100%, 380px);
   }
 
-  .home img {
-    width: 100%;
-    max-width: 380px;
-    height: auto;
-    aspect-ratio: 4 / 5;
-  }
+
 
   .hero-floating-badge {
     width: 62px;
@@ -1147,14 +1120,8 @@ body:has(.work-preview[open]) { overflow: hidden; }
     gap: 2.5rem;
   }
 
-  .about-container > img,
-  .about-hero-img {
-    position: relative;
+  .about-portrait {
     bottom: 0;
-    width: 100%;
-    max-width: 320px;
-    height: auto;
-    aspect-ratio: 2 / 3;
     margin-bottom: 20px;
   }
 
@@ -1221,7 +1188,6 @@ body:has(.work-preview[open]) { overflow: hidden; }
 
 
 
-  .btn-home1,
   .btn-home2,
   .btn,
   .btn-send {
@@ -1266,4 +1232,34 @@ body:has(.work-preview[open]) { overflow: hidden; }
     bottom: 10px;
     left: -10px;
   }
+}
+.contact-links { display:flex; gap:16px; flex-wrap:wrap; align-items:center; margin:18px 0 24px; }
+.contact-links a, .contact-item a { color:var(--palette-darkest); text-underline-offset:4px; overflow-wrap:anywhere; }
+.contact-links a { font-size:15px; font-weight:700; }
+.contact-links a:first-child { padding:12px 19px; background:var(--palette-darkest); color:white; border-radius:9px; text-decoration:none; }
+@media (max-width: 640px), (hover: none) { .hero-floating-badge::after { display: none; } }
+
+.home .btnn .btn-home2 { width:158px; min-height:46px; font-size:15px; }
+.home .btnn .cv-open { font-size:18px; font-weight:700; }
+.contact-links .cv-open { font-size:17px; font-weight:700; min-height:44px; border-radius:9px; padding:8px 18px; }
+.cv-open { color:var(--palette-darkest); border:1.5px solid currentColor; background:transparent; }
+.cv-open:hover { color:white; background:var(--palette-darkest); }
+@media(max-width:640px){
+  .home .btnn .btn-home2 { flex:1 1 0; min-width:0; padding-inline:6px; }
+}
+body:has(#cv-dialog[open]) { overflow:hidden; }
+#cv-dialog { margin:auto; width:min(94vw,810px); max-width:none; max-height:92vh; max-height:92dvh; border:0; padding:0; border-radius:16px; background:white; color:var(--palette-darkest); overflow:hidden; }
+#cv-dialog[open] { display:flex; flex-direction:column; }
+#cv-dialog::backdrop { background:rgba(25,15,11,.75); }
+.cv-toolbar { display:flex; align-items:center; gap:6px; padding:8px 10px 8px 16px; background:var(--palette-lightest); font-size:clamp(13px,3.6vw,17px); }
+.cv-toolbar strong { margin-right:auto; }
+.cv-toolbar button { flex:none; width:44px; height:44px; border:0; border-radius:50%; color:inherit; background:#0001; font-size:26px; cursor:pointer; }
+.cv-page { overflow:auto; overscroll-behavior:contain; }
+.cv-page img { width:100%; max-width:none; height:auto; display:block; }
+.cv-page.zoomed img { width:max(190%,760px); }
+.cv-download { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 14px; border-radius:22px; background:var(--palette-darkest); color:white; font-size:14px; font-weight:700; text-decoration:none; white-space:nowrap; }
+.cv-download:hover { background:var(--palette-brown); }
+@media(max-width:510px) {
+  .cv-toolbar { flex-wrap:wrap; }
+  .cv-download { order:1; flex-basis:100%; }
 }

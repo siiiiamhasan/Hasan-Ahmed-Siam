@@ -93,7 +93,7 @@ workFilters.forEach(button => button.addEventListener('click', () => {
 function showWork(index) {
   workIndex = (index + collection.length) % collection.length;
   const image = collection[workIndex];
-  previewImage.src = image.src;
+  previewImage.src = image.dataset.full || image.src;
   previewImage.alt = image.alt;
   preview.querySelector('span').textContent = image.alt + ' / ' + collection.length;
 }
@@ -156,18 +156,8 @@ function type() {
 
 document.addEventListener('DOMContentLoaded', () => {
   type();
-
-  const contactForm = document.querySelector('#contact-form');
-  const formStatus = document.querySelector('.form-status');
-
-  contactForm?.addEventListener('submit', event => {
-    event.preventDefault();
-    formStatus.textContent = 'Thanks for reaching out. Your message is ready to be connected to a form service.';
-    contactForm.reset();
-  });
 });
 
-;
 // Service tabs
 (() => {
   const card = document.querySelector('.service-card');
@@ -213,3 +203,20 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   schedule();
 })();
+const cvDialog = document.querySelector('#cv-dialog');
+const cvPage = cvDialog.querySelector('.cv-page');
+const cvZoom = cvDialog.querySelector('.cv-zoom');
+function setCvZoom(zoomed) {
+  cvPage.classList.toggle('zoomed', zoomed);
+  cvZoom.setAttribute('aria-pressed', String(zoomed));
+  cvZoom.setAttribute('aria-label', zoomed ? 'Zoom out' : 'Zoom in');
+  cvZoom.textContent = zoomed ? '\u2212' : '+';
+}
+function openCv() {
+  setCvZoom(false);
+  cvDialog.showModal();
+  cvPage.scrollTo(0, 0);
+}
+document.querySelectorAll('.cv-open').forEach(button => button.addEventListener('click', openCv));
+cvZoom.addEventListener('click', () => setCvZoom(!cvPage.classList.contains('zoomed')));
+cvDialog.querySelector('.cv-close').addEventListener('click', () => cvDialog.close());
